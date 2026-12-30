@@ -1,0 +1,17 @@
+# Build outputs
+build/
+out/
+*.class
+*.jar
+*.apk
+*.aar
+*.idsig
+*.keystore
+.gradle/
+local.properties
+
+# IDE / OS
+.DS_Store
+.idea/
+*.iml
+.vscode/

@@ -1,0 +1,5 @@
+name: "liquid_glass_ui"
+title: "Liquid Glass UI (Android View) / 液态玻璃界面开发"
+description: "Build native Android View liquid glass UI with AGSL refraction, ref-counted RenderEffect dialog blur, specular rim highlights, press-expand anti-clipping, and FrameMetrics performance guards. / 为 Android 原生 View 应用开发液态玻璃界面：AGSL 折射、引用计数 RenderEffect 弹窗模糊、细高光、防裁切按压形变与 FrameMetrics 性能守卫。"
+category: "Engineering & UI"
+include_in_prompt: false

@@ -1,0 +1,60 @@
+// Liquid Glass AGSL Dense 5x5 Binomial Blur Shader (API 33+)
+// Generated from LiquidGlass.BLUR_SHADER
+
+uniform shader content;
+uniform float margin;
+uniform float2 viewSize;
+uniform float2 center;
+uniform float2 halfSize;
+uniform float radius;
+uniform float blurPx;
+uniform float4 tintColor;
+float sdRoundBox(float2 p, float2 b, float r) {
+  float2 q = abs(p) - b + r;
+  return length(max(q, float2(0.0)))
+ + min(max(q.x, q.y), 0.0) - r;
+}
+float3 blurSample(float2 uv, float2 lo, float2 hi) {
+  float3 acc = float3(0.0);
+  acc += content.eval(clamp(uv + float2(-1.0 * blurPx, -1.0 * blurPx), lo, hi)).rgb * 0.00390625;
+  acc += content.eval(clamp(uv + float2(-0.5 * blurPx, -1.0 * blurPx), lo, hi)).rgb * 0.015625;
+  acc += content.eval(clamp(uv + float2(0.0 * blurPx, -1.0 * blurPx), lo, hi)).rgb * 0.0234375;
+  acc += content.eval(clamp(uv + float2(0.5 * blurPx, -1.0 * blurPx), lo, hi)).rgb * 0.015625;
+  acc += content.eval(clamp(uv + float2(1.0 * blurPx, -1.0 * blurPx), lo, hi)).rgb * 0.00390625;
+  acc += content.eval(clamp(uv + float2(-1.0 * blurPx, -0.5 * blurPx), lo, hi)).rgb * 0.015625;
+  acc += content.eval(clamp(uv + float2(-0.5 * blurPx, -0.5 * blurPx), lo, hi)).rgb * 0.0625;
+  acc += content.eval(clamp(uv + float2(0.0 * blurPx, -0.5 * blurPx), lo, hi)).rgb * 0.09375;
+  acc += content.eval(clamp(uv + float2(0.5 * blurPx, -0.5 * blurPx), lo, hi)).rgb * 0.0625;
+  acc += content.eval(clamp(uv + float2(1.0 * blurPx, -0.5 * blurPx), lo, hi)).rgb * 0.015625;
+  acc += content.eval(clamp(uv + float2(-1.0 * blurPx, 0.0 * blurPx), lo, hi)).rgb * 0.0234375;
+  acc += content.eval(clamp(uv + float2(-0.5 * blurPx, 0.0 * blurPx), lo, hi)).rgb * 0.09375;
+  acc += content.eval(clamp(uv + float2(0.0 * blurPx, 0.0 * blurPx), lo, hi)).rgb * 0.140625;
+  acc += content.eval(clamp(uv + float2(0.5 * blurPx, 0.0 * blurPx), lo, hi)).rgb * 0.09375;
+  acc += content.eval(clamp(uv + float2(1.0 * blurPx, 0.0 * blurPx), lo, hi)).rgb * 0.0234375;
+  acc += content.eval(clamp(uv + float2(-1.0 * blurPx, 0.5 * blurPx), lo, hi)).rgb * 0.015625;
+  acc += content.eval(clamp(uv + float2(-0.5 * blurPx, 0.5 * blurPx), lo, hi)).rgb * 0.0625;
+  acc += content.eval(clamp(uv + float2(0.0 * blurPx, 0.5 * blurPx), lo, hi)).rgb * 0.09375;
+  acc += content.eval(clamp(uv + float2(0.5 * blurPx, 0.5 * blurPx), lo, hi)).rgb * 0.0625;
+  acc += content.eval(clamp(uv + float2(1.0 * blurPx, 0.5 * blurPx), lo, hi)).rgb * 0.015625;
+  acc += content.eval(clamp(uv + float2(-1.0 * blurPx, 1.0 * blurPx), lo, hi)).rgb * 0.00390625;
+  acc += content.eval(clamp(uv + float2(-0.5 * blurPx, 1.0 * blurPx), lo, hi)).rgb * 0.015625;
+  acc += content.eval(clamp(uv + float2(0.0 * blurPx, 1.0 * blurPx), lo, hi)).rgb * 0.0234375;
+  acc += content.eval(clamp(uv + float2(0.5 * blurPx, 1.0 * blurPx), lo, hi)).rgb * 0.015625;
+  acc += content.eval(clamp(uv + float2(1.0 * blurPx, 1.0 * blurPx), lo, hi)).rgb * 0.00390625;
+  return acc;
+}
+half4 main(float2 coord) {
+  float2 p = coord - float2(margin, margin);
+  if (p.x < 0.0 || p.y < 0.0 || p.x > viewSize.x
+ || p.y > viewSize.y) return half4(0.0);
+  float d = sdRoundBox(p - center, halfSize, radius);
+  float cov = clamp(0.5 - d / 1.5, 0.0, 1.0);
+  if (cov <= 0.004) return half4(0.0);
+  float2 lo = float2(margin + 1.0);
+  float2 hi = float2(margin) + viewSize - 1.0;
+  float2 uv = clamp(coord, lo, hi);
+  float3 centre = content.eval(uv).rgb;
+  float3 col = mix(blurSample(uv, lo, hi), centre, 0.35);
+  col = mix(col, tintColor.rgb, tintColor.a);
+  return half4(half3(col * cov), half(cov));
+}
