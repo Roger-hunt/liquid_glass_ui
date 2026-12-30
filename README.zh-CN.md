@@ -12,6 +12,10 @@
 
 ## 效果预览
 
+### 光学折射与色散微距（`0%` / `50%` / `100%` + 3.5× 圆角放大）
+
+![Optical refraction and chromatic dispersion demo](assets/refraction-demo.png)
+
 ### 浅色 / 深色 × 清晰 / 磨砂
 
 ![Style matrix comparing Light/Dark and Clear/Frosted glass](assets/style-matrix.png)

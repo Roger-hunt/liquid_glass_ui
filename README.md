@@ -12,6 +12,10 @@ An **Agent Skill + decoupled native Android View components** for building produ
 
 ## Preview Gallery
 
+### Optical Refraction & Chromatic Dispersion (`0%` / `50%` / `100%` + 3.5× Corner Macro)
+
+![Optical refraction and chromatic dispersion demo](assets/refraction-demo.png)
+
 ### Light / Dark × Clear / Frosted
 
 ![Style matrix comparing Light/Dark and Clear/Frosted glass](assets/style-matrix.png)
