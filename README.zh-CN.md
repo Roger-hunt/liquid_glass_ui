@@ -12,6 +12,10 @@
 
 ## 效果预览
 
+### 动态透镜指示器 Dock（`SlidingPillLayout`）
+
+![Animated sliding lens dock indicator](assets/dock-lens.gif)
+
 ### 光学折射与色散微距（`0%` / `50%` / `100%` + 3.5× 圆角放大）
 
 ![Optical refraction and chromatic dispersion demo](assets/refraction-demo.png)

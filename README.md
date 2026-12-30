@@ -12,6 +12,10 @@ An **Agent Skill + decoupled native Android View components** for building produ
 
 ## Preview Gallery
 
+### Spring Lens Dock (`SlidingPillLayout` — animated GIF)
+
+![Animated sliding lens dock indicator](assets/dock-lens.gif)
+
 ### Optical Refraction & Chromatic Dispersion (`0%` / `50%` / `100%` + 3.5× Corner Macro)
 
 ![Optical refraction and chromatic dispersion demo](assets/refraction-demo.png)
