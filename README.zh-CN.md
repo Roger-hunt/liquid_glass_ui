@@ -6,6 +6,24 @@
 
 > 除 Android SDK 外零第三方依赖；纯 Java 数学、弹簧物理与性能守卫均配有独立单元测试。
 
+![liquid_glass_ui hero showcase](assets/hero-showcase.png)
+
+> *说明：`assets/` 中的预览图由 `LiquidGlass.java` 的精确数学公式、5×5 卷积核权重与 tint/refraction 参数直接渲染生成。*
+
+## 效果预览
+
+### 浅色 / 深色 × 清晰 / 磨砂
+
+![Style matrix comparing Light/Dark and Clear/Frosted glass](assets/style-matrix.png)
+
+### 解耦组件（`GlassSwitch`、`GlassSeekBar`、`GlassSegmentedControl`、`GlassRimHighlightView`）
+
+![Decoupled Android View components in Light and Dark themes](assets/components.png)
+
+### `DialogBlurHelper` — 折射底图匹配修复
+
+![DialogBlurHelper comparison with and without compositeNode](assets/dialog-blur-comparison.png)
+
 ## 目录结构
 
 ```text

@@ -6,6 +6,24 @@ An **Agent Skill + decoupled native Android View components** for building produ
 
 > Zero third-party dependencies beyond the Android SDK. Pure-Java math, spring physics, and guard logic are unit-tested standalone.
 
+![liquid_glass_ui hero showcase](assets/hero-showcase.png)
+
+> *Note: Preview renders in `assets/` are shader-simulated using the exact math, kernel weights, tint uniforms, and constants from `LiquidGlass.java`.*
+
+## Preview Gallery
+
+### Light / Dark × Clear / Frosted
+
+![Style matrix comparing Light/Dark and Clear/Frosted glass](assets/style-matrix.png)
+
+### Components (`GlassSwitch`, `GlassSeekBar`, `GlassSegmentedControl`, `GlassRimHighlightView`)
+
+![Decoupled Android View components in Light and Dark themes](assets/components.png)
+
+### `DialogBlurHelper` — Matched Frosted Backdrop Fix
+
+![DialogBlurHelper comparison with and without compositeNode](assets/dialog-blur-comparison.png)
+
 ## What's Inside
 
 ```text
